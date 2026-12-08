@@ -1,0 +1,5 @@
+{
+  "name": "crypto-2027",
+  "version": "0.1.0",
+  "description": "Review cryptographic algorithm choices against current post-quantum guidance."
+}
