@@ -26,7 +26,8 @@ in the Rankings below. Also read:
 
 The verdict depends only on the algorithm and its parameters: compatibility,
 convenience or "it's the default" never move something out of Avoid. A list
-(including a library default) is rated by its worst entry. If the sources
+someone set is rated by its worst entry. A library default that puts
+post-quantum first isn't a finding (see "Servers set policy"). If the sources
 don't cover a choice, say so and give no verdict. There are no severity
 levels; say what the risk is in plain words.
 
@@ -53,13 +54,15 @@ FIPS or other compliance unless the user does.
   they are and when it comes out; with no one needing it, it's just a
   classical way in.
 - **Servers set policy; clients keep good defaults.** A server the user runs
-  decides what everyone else may use, so set it explicitly (on defaults it
-  quietly accepts classical clients and weak keys). Clients keep library
+  decides what everyone else may use: on defaults it quietly accepts
+  classical clients and weak keys. For a new server, set post-quantum only.
+  For one already in use, restricting is optional enforcement, once its logs
+  show no client still needs the old options. Clients keep library
   defaults that prefer post-quantum: pinning would break servers that haven't
   upgraded and freeze out the library's future improvements, and the fallback
   only reaches servers without post-quantum support (forcing it would mean
-  forging the server's signature). Rate the fallback, but say in the same
-  place that no change is needed. Pin a client only if the user wants to
+  forging the server's signature). Say in a line that servers without
+  post-quantum support get classical sessions. Pin a client only if the user wants to
   accept breakage for a stronger guarantee. The user's own keys are
   different: those are always theirs to replace.
 - **Don't lock anyone out.** Add the new next to the old, confirm it works,

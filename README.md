@@ -42,6 +42,18 @@ cp -r crypto-2027/skills/crypto-2027 ~/.claude/skills/
 Use `.claude/skills/` inside a repo instead to share it with everyone working
 on that repo.
 
+### In claude.ai
+
+1. Download
+   [crypto-2027.zip](https://github.com/hyphacoop/crypto-2027/releases/latest/download/crypto-2027.zip).
+2. Make sure code execution and file creation are on, under
+   Settings → Capabilities.
+3. Go to [Customize → Skills](https://claude.ai/customize/skills), click **+**,
+   then **Create skill** → **Upload a skill**, and choose the zip.
+
+On Team and Enterprise plans you can then share it with colleagues or publish
+it to your organization from the skill's menu.
+
 ## Use
 
 The skill starts on its own when crypto comes up: writing code that picks an
