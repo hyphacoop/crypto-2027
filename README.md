@@ -32,15 +32,18 @@ agents and options.
 
 ### Manually
 
-Copy the skill folder into your skills directory:
+Clone the repo and link the skill folder into your skills directory:
 
 ```sh
 git clone https://github.com/hyphacoop/crypto-2027
-cp -r crypto-2027/skills/crypto-2027 ~/.claude/skills/
+mkdir -p ~/.claude/skills
+ln -s "$PWD/crypto-2027/skills/crypto-2027" ~/.claude/skills/crypto-2027
 ```
 
-Use `.claude/skills/` inside a repo instead to share it with everyone working
-on that repo.
+Run `git pull` in the clone to update.
+
+To share it with everyone working on a repo, copy the folder into that repo's
+`.claude/skills/` instead (`cp -r crypto-2027/skills/crypto-2027 .claude/skills/`).
 
 ### In claude.ai
 
