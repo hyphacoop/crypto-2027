@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# One run at a time, so an older commit's run can't finish last and take "latest".
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -24,8 +29,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="main-${GITHUB_SHA::7}"
-          gh release create "$tag" crypto-2027.zip \
-            --target "$GITHUB_SHA" \
-            --title "$tag" \
-            --notes "Skill zip built from $GITHUB_SHA." \
-            --latest
+          # A re-run finds the release already there: replace its zip instead.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" crypto-2027.zip --clobber
+            gh release edit "$tag" --latest
+          else
+            gh release create "$tag" crypto-2027.zip \
+              --target "$GITHUB_SHA" \
+              --title "$tag" \
+              --notes "Skill zip built from $GITHUB_SHA." \
+              --latest
+          fi
