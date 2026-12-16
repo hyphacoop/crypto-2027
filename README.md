@@ -1,21 +1,16 @@
 # crypto-2027
 
 An agent skill that checks cryptographic algorithm choices against current
-post-quantum guidance.
-
-It judges *which* algorithms are used, not whether they're implemented correctly.
+post-quantum guidance. It includes recent revelations such as P-256 no longer being recommended.
 
 ## Sources
 
-Every verdict comes from three sources, condensed in the skill:
+Every verdict comes from three sources:
 
 - The NSA's December 2026 advisory,
   [Immediate Actions to Push Toward PQC](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
 - Filippo Valsorda, [on the NSA advisory](https://words.filippo.io/nsa-advisory/)
 - Filippo Valsorda, [Cryptographic Right Answers](https://words.filippo.io/right-answers/)
-
-The NSA advisory wins on threats and stopgaps; Right Answers wins on what to
-pick.
 
 ## Install
 
