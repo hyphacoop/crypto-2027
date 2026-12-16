@@ -49,10 +49,10 @@ To share it with everyone working on a repo, copy the folder into that repo's
 
 1. Download
    [crypto-2027.zip](https://github.com/hyphacoop/crypto-2027/releases/latest/download/crypto-2027.zip).
-2. Make sure code execution and file creation are on, under
+2. Make sure file creation is on, under
    Settings → Capabilities.
-3. Go to [Customize → Skills](https://claude.ai/customize/skills), click **+**,
-   then **Create skill** → **Upload a skill**, and choose the zip.
+3. Go to [Plugins](https://claude.ai/plugins), click
+   **Add** → **Upload plugin**, and choose the zip.
 
 On Team and Enterprise plans you can then share it with colleagues or publish
 it to your organization from the skill's menu.
