@@ -10,8 +10,10 @@ You know how to write the code and guide the user; use this for *which*
 algorithms, and judge the choices, not their implementation. The verdicts are
 in the Rankings below. Also read:
 
-- `references/identifiers.md` to map names in code and config (JWT `alg`, TLS
-  and IKE groups, Go, libsodium, WebCrypto) to rankings rows.
+- `references/identifiers.md` whenever you write or review code or config
+  that picks an algorithm or sets TLS options: it maps names (JWT `alg`, TLS
+  and IKE groups, Go, libsodium, WebCrypto) to rankings rows, and says which
+  Go settings to use.
 - `references/ssh.md` whenever SSH is involved.
 - `references/sources/` when a choice isn't in the Rankings, the user disputes
   a verdict, or you want to quote.
@@ -38,11 +40,13 @@ levels; say what the risk is in plain words.
 | CSA | `nsa-csa.md` | NSA advisory | https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF |
 | NSA-post | `nsa-advisory.md` | Filippo on the NSA advisory | https://words.filippo.io/nsa-advisory/ |
 | RA | `right-answers.md` | Right Answers | https://words.filippo.io/right-answers/ |
+| Go | `go-blog.md` | Go blog | https://go.dev/blog/go-256ecc-pqc |
 
 Cite with these links (Right Answers anchors are in the Rankings' Source
 column). The NSA advisory wins on threats and stopgaps; Right Answers wins on
-what to pick, including sizes. Security is the topic: don't bring up CNSA,
-FIPS or other compliance unless the user does.
+what to pick, including sizes. The Go blog is the source for what Go's
+`crypto/tls` and `x/crypto/ssh` do and which settings change it. Security is
+the topic: don't bring up CNSA, FIPS or other compliance unless the user does.
 
 ## What matters when advising
 
@@ -53,16 +57,21 @@ FIPS or other compliance unless the user does.
   one. On a server, offer a Stopgap only to clients that need it, and say who
   they are and when it comes out; with no one needing it, it's just a
   classical way in.
-- **Servers set policy; clients keep good defaults.** A server the user runs
-  decides what everyone else may use: on defaults it quietly accepts
+- **Servers set policy; clients keep good defaults.** Write the strongest
+  setting the expected peers support today that doesn't replace the
+  library's own list; offer anything stricter. A server the user runs
+  decides what everyone else may use, and on defaults it quietly accepts
   classical clients and weak keys. For a new server, set post-quantum only.
   For one already in use, restricting is optional enforcement, once its logs
-  show no client still needs the old options. Clients keep library
-  defaults that prefer post-quantum: pinning would break servers that haven't
-  upgraded and freeze out the library's future improvements, and the fallback
-  only reaches servers without post-quantum support (forcing it would mean
-  forging the server's signature). Say in a line that servers without
-  post-quantum support get classical sessions. Pin a client only if the user wants to
+  show no client still needs the old options. A general-purpose client talks
+  to servers that haven't upgraded, so it keeps library defaults that prefer
+  post-quantum: pinning a list would break those servers and freeze out the
+  library's future improvements, and the fallback only reaches servers
+  without post-quantum support (forcing it would mean forging the server's
+  signature). A setting that only raises the floor without replacing the
+  list does neither, so include it when typical servers meet it (Go's
+  `tlskex=no256ecc`) and say who it cuts off. Say in a line what servers
+  without post-quantum support get. Pin a client only if the user wants to
   accept breakage for a stronger guarantee. The user's own keys are
   different: those are always theirs to replace.
 - **Don't lock anyone out.** Add the new next to the old, confirm it works,
@@ -227,7 +236,7 @@ disagree, the source text wins.
 | Private PKI with ML-DSA-44 X.509 certificates | Recommended |  | RA#website-or-client-server-application-security, NSA-post |
 | Roots RSA-3072 / P-384 | Stopgap |  | CSA |
 | Roots RSA-2048 | Avoid | Legacy concession only | CSA footnote |
-| Public website (WebPKI) certificates | Rated by the weakest key in the chain, leaf included | Public CAs can't issue PQ certificates yet. RA: use a popular, updated ACME client; Merkle Tree Certificates roll out in 2027. NSA-post: get ready to rotate WebPKI certificates | RA#website-or-client-server-application-security, NSA-post |
+| Public website (WebPKI) certificates | Rated by the weakest key in the chain, leaf included | Public CAs can't issue PQ certificates yet. RA: use a popular, updated ACME client; Merkle Tree Certificates roll out in 2027. NSA-post: get ready to rotate WebPKI certificates. Chrome, Apple, Mozilla and Microsoft plan to stop trusting P-256 CAs by 15 March 2027 | RA#website-or-client-server-application-security, NSA-post, Go |
 | Code and firmware signing | ML-DSA Recommended; LMS/XMSS, RSA ≥ 3072, P-384 Stopgap | Re-sign software, firmware and updates | CSA, RA |
 
 ### Symmetric encryption

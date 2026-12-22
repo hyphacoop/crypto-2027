@@ -12,6 +12,11 @@ Every verdict comes from three sources:
 - Filippo Valsorda, [on the NSA advisory](https://words.filippo.io/nsa-advisory/)
 - Filippo Valsorda, [Cryptographic Right Answers](https://words.filippo.io/right-answers/)
 
+For Go, the skill also uses the Go blog's
+[Go, 256-bit ECC, and Post-Quantum Cryptography](https://go.dev/blog/go-256ecc-pqc)
+for what `crypto/tls` and `x/crypto/ssh` do by default and which settings
+change it.
+
 ## Install
 
 ### With `npx skills` (recommended)

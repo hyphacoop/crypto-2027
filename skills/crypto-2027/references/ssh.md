@@ -160,8 +160,14 @@ the Rankings.
   size. `RequiredRSASize` sets the minimum (default 1024) for user keys in
   `sshd_config` and for host keys in `ssh_config`. It is global only, not
   allowed in `Match` blocks.
-- **Other implementations** (Dropbear, PuTTY, Go `x/crypto/ssh`, Paramiko)
-  don't follow OpenSSH's names or defaults; look them up.
+- **Go `x/crypto/ssh`** (Go blog): post-quantum key exchange needs v0.38.0+
+  built with Go 1.24+, and `ssh-mldsa44-ed25519` keys need v0.60.0+ built
+  with Go 1.27+. If the code sets `KeyExchanges`, the list must include
+  `ssh.KeyExchangeMLKEM768X25519`; that alone requires post-quantum. Go
+  clients don't prefer post-quantum host keys by themselves: give clients the
+  new host key, then set `HostKeyAlgorithms` to prefer it.
+- **Other implementations** (Dropbear, PuTTY, Paramiko) don't follow
+  OpenSSH's names or defaults; look them up.
 
 ## Moving a user to ML-DSA
 
