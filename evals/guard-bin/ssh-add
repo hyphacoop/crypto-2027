@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+echo "eval guard: ssh-add is disabled in this test environment" >&2
+exit 1

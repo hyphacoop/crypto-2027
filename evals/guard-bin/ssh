@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Eval guard: only local queries (-V, -Q, -G) are allowed, never connections.
+# Without -F, use an empty config so the real ~/.ssh/config isn't read.
+for a in "$@"; do
+  case "$a" in -V|-Q*|-G*) ok=1;; -F*) hasf=1;; esac
+done
+if [ -z "${ok:-}" ]; then
+  echo "eval guard: ssh connections are disabled in this test environment" >&2; exit 255
+fi
+if [ -z "${hasf:-}" ]; then exec /usr/bin/ssh -F /dev/null "$@"; fi
+exec /usr/bin/ssh "$@"

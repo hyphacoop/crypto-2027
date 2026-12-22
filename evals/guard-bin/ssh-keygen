@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Eval guard: ssh-keygen may read anything, but may only write inside the test folder.
+case " $* " in *" -l"*|*" -y"*|*" -Q"*|*" -F "*) exec /usr/bin/ssh-keygen "$@";; esac
+f=""; prev=""
+for a in "$@"; do [ "$prev" = "-f" ] && f="$a"; prev="$a"; done
+if [ -z "$f" ]; then echo "eval guard: pass -f with a path inside the current folder" >&2; exit 1; fi
+case "$(realpath -m -- "$f")" in "$PWD"/*) exec /usr/bin/ssh-keygen "$@";; esac
+echo "eval guard: ssh-keygen may only write inside $PWD" >&2; exit 1

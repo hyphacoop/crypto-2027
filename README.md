@@ -80,4 +80,5 @@ claude --plugin-dir .
 ```
 
 `evals/` has one test prompt per capability, each with a note on what a good
-answer looks like.
+answer looks like. `python3 evals/run.py <iteration>` runs them in a sandbox
+(needs `bwrap`); see `CLAUDE.md` for how they're run and graded.
